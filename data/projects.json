@@ -1,0 +1,50 @@
+[
+  {
+    "id": "1",
+    "title": "Aethera Creative Agency",
+    "category": "Web",
+    "description": "Ultra-fast Next.js landing page with glassmorphism design and smooth animations.",
+    "thumbnail": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+    "link": "https://aethera-agency.example.com"
+  },
+  {
+    "id": "2",
+    "title": "Nike Neon Concept Promo",
+    "category": "Video",
+    "description": "High-energy 9:16 product video with custom motion graphics and kinetic typography.",
+    "thumbnail": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  },
+  {
+    "id": "3",
+    "title": "Tokyo Cyberpunk Night",
+    "category": "Photo",
+    "description": "Color grading, neon glow amplification, and cinematic styling of urban night landscape.",
+    "thumbnail": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80",
+    "link": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5"
+  },
+  {
+    "id": "4",
+    "title": "Veloce Headless Store",
+    "category": "Web",
+    "description": "Premium Shopify storefront with instant page loads, Tailwind CSS, and headless checkout.",
+    "thumbnail": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+    "link": "https://veloce-store.example.com"
+  },
+  {
+    "id": "5",
+    "title": "Streetwear Apparel Commercial",
+    "category": "Video",
+    "description": "Cinematic visual campaign with rapid cuts, sound design, and color grading.",
+    "thumbnail": "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80",
+    "link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  },
+  {
+    "id": "6",
+    "title": "Minimalist Portraiture Series",
+    "category": "Photo",
+    "description": "Studio lighting retouched with high-end editorial skin-retouching and color balance.",
+    "thumbnail": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+    "link": "https://images.unsplash.com/photo-1534528741775-53994a69daeb"
+  }
+]
