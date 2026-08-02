@@ -2,9 +2,9 @@
 
 import { Mail, Phone, MapPin } from "lucide-react";
 
-// Inline SVG brand icons since lucide-react v1.x no longer ships them
+// Premium outline brand icons
 const InstagramIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
     <circle cx="12" cy="12" r="4" />
     <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
@@ -12,7 +12,7 @@ const InstagramIcon = () => (
 );
 
 const LinkedInIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect x="2" y="9" width="4" height="12" />
     <circle cx="4" cy="4" r="2" />
@@ -20,14 +20,15 @@ const LinkedInIcon = () => (
 );
 
 const TwitterXIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-4 h-4">
+    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
   </svg>
 );
 
 const GitHubIcon = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
   </svg>
 );
 
@@ -42,27 +43,40 @@ export default function Footer() {
   ];
 
   const quickLinks = [
+    { name: "Home", href: "#hero" },
+    { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
-    { name: "Projects", href: "#projects" },
+    { name: "Work", href: "#work" },
     { name: "Team", href: "#team" },
-    { name: "Stats", href: "#stats" },
+    { name: "Process", href: "#process" },
+    { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
   ];
 
+  const serviceLinks = [
+    { name: "Web Development", href: "#services" },
+    { name: "UI/UX Design", href: "#services" },
+    { name: "Brand Identity", href: "#services" },
+    { name: "Graphic Design", href: "#services" },
+    { name: "Video Editing", href: "#services" },
+    { name: "Copywriting", href: "#services" },
+    { name: "Documentation", href: "#services" },
+  ];
+
   return (
-    <footer className="bg-zinc-950 text-zinc-400 py-16 border-t border-white/5 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
-        {/* Left Column: Brand & Tagline */}
-        <div className="md:col-span-5 space-y-6">
-          <a href="#" className="flex items-center space-x-2 font-display text-2xl font-bold tracking-tight text-white">
+    <footer className="bg-[#090909] text-zinc-500 py-24 border-t border-white/5 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 relative z-10">
+        {/* Column 1: Brand & Tagline */}
+        <div className="lg:col-span-4 space-y-6">
+          <a href="#hero" className="flex items-center space-x-1.5 font-display text-2xl font-bold tracking-tight text-white">
             <span>NEXUS</span>
-            <span className="text-accent">.</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           </a>
-          <p className="text-sm leading-relaxed max-w-sm text-zinc-400">
-            A small full-stack agency engineering high-performance websites and crafting scroll-stopping video and photo content.
+          <p className="text-xs md:text-sm leading-relaxed max-w-sm text-zinc-400 font-light">
+            We design, develop, and market award-winning digital experiences. A small, focused unit crafted for builders, thinkers, and innovators.
           </p>
           {/* Social Icons */}
-          <div className="flex space-x-4">
+          <div className="flex space-x-3 pt-2">
             {socialLinks.map((social) => {
               const Icon = social.icon;
               return (
@@ -71,7 +85,7 @@ export default function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 hover:border-accent/40 text-zinc-400 hover:text-accent flex items-center justify-center transition-all duration-200"
+                  className="w-10 h-10 rounded-xl bg-[#121212] border border-white/5 hover:border-accent/40 text-zinc-500 hover:text-accent flex items-center justify-center transition-all duration-300 hover:scale-105"
                   aria-label={social.name}
                 >
                   <Icon />
@@ -81,17 +95,17 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Center Column: Quick Navigation Links */}
-        <div className="md:col-span-3 space-y-6">
-          <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">
+        {/* Column 2: Navigation Links */}
+        <div className="lg:col-span-2 space-y-6">
+          <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-200">
             Navigation
           </h4>
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-3 text-xs">
             {quickLinks.map((link) => (
               <li key={link.name}>
                 <a
                   href={link.href}
-                  className="hover:text-accent transition-colors duration-200"
+                  className="hover:text-accent transition-colors duration-250 font-light"
                 >
                   {link.name}
                 </a>
@@ -100,36 +114,54 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Right Column: Contact details */}
-        <div className="md:col-span-4 space-y-6">
-          <h4 className="text-xs font-bold uppercase tracking-widest text-zinc-200">
-            Contact
+        {/* Column 3: Services Links */}
+        <div className="lg:col-span-3 space-y-6">
+          <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-200">
+            Services
           </h4>
-          <ul className="space-y-4 text-sm">
-            <li className="flex items-center space-x-3">
-              <Mail className="w-4 h-4 text-accent" />
-              <a href="mailto:hello@nexusagency.com" className="hover:text-accent transition-colors duration-200">
+          <ul className="space-y-3 text-xs">
+            {serviceLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  className="hover:text-accent transition-colors duration-250 font-light"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Column 4: Contact Details */}
+        <div className="lg:col-span-3 space-y-6">
+          <h4 className="text-[10px] font-bold uppercase tracking-widest text-zinc-200">
+            Contact Info
+          </h4>
+          <ul className="space-y-4 text-xs font-light">
+            <li className="flex items-center space-x-3 text-zinc-400">
+              <Mail className="w-4 h-4 text-accent stroke-[1.5]" />
+              <a href="mailto:hello@nexusagency.com" className="hover:text-accent transition-colors duration-250">
                 hello@nexusagency.com
               </a>
             </li>
-            <li className="flex items-center space-x-3">
-              <Phone className="w-4 h-4 text-accent" />
-              <a href="tel:+15551234567" className="hover:text-accent transition-colors duration-200">
+            <li className="flex items-center space-x-3 text-zinc-400">
+              <Phone className="w-4 h-4 text-accent stroke-[1.5]" />
+              <a href="tel:+15551234567" className="hover:text-accent transition-colors duration-250">
                 +1 (555) 123-4567
               </a>
             </li>
-            <li className="flex items-center space-x-3">
-              <MapPin className="w-4 h-4 text-accent" />
+            <li className="flex items-center space-x-3 text-zinc-400">
+              <MapPin className="w-4 h-4 text-accent stroke-[1.5]" />
               <span>San Francisco, CA / Remote</span>
             </li>
           </ul>
         </div>
       </div>
 
-      {/* Copyright line */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 space-y-4 sm:space-y-0">
-        <p>&copy; {currentYear} Nexus Agency. All rights reserved.</p>
-        <p>Built with Next.js, Tailwind CSS & Resend</p>
+      {/* Copyright Line Divider */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-zinc-600 font-mono tracking-wider uppercase">
+        <p>&copy; {currentYear} Nexus Studio. All rights reserved. Awwwards Creative Entry.</p>
       </div>
     </footer>
   );
