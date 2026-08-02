@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Loader2, ArrowRight } from "lucide-react";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -39,7 +39,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus({ type: "loading", message: "Sending your quote request..." });
+    setStatus({ type: "loading", message: "Sending your proposal request..." });
 
     try {
       const response = await fetch("/api/contact", {
@@ -55,7 +55,7 @@ export default function ContactForm() {
       if (response.ok) {
         setStatus({
           type: "success",
-          message: "Quote request sent successfully! We will get back to you shortly.",
+          message: "Proposal request sent successfully! We will get back to you shortly.",
         });
         setFormData({
           name: "",
@@ -81,30 +81,54 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="relative py-24 bg-zinc-950/80 border-b border-white/5 overflow-hidden">
-      {/* Background neon blur */}
-      <div className="absolute top-1/2 right-1/4 translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/5 rounded-full filter blur-[150px] pointer-events-none z-0" />
+    <section id="contact" className="relative py-32 bg-[#090909] text-white overflow-hidden border-b border-white/5">
+      {/* Background neon glows */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full filter blur-[180px] pointer-events-none z-0" />
 
-      <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
+      {/* Decorative curved orange vector path */}
+      <svg
+        className="absolute right-0 top-0 w-1/2 h-full text-accent opacity-5 pointer-events-none z-0 hidden lg:block"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M100,0 C75,25 60,35 0,100"
+          stroke="currentColor"
+          strokeWidth="0.75"
+          strokeDasharray="4 4"
+          fill="none"
+        />
+        <path
+          d="M100,10 C80,45 65,55 0,100"
+          stroke="currentColor"
+          strokeWidth="0.25"
+          fill="none"
+        />
+      </svg>
+
+      <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10 space-y-16">
         {/* Header */}
-        <div className="text-center mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent">Connect With Us</span>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            Let's build something epic
+        <div className="text-center space-y-4">
+          <span className="text-xs font-bold uppercase tracking-widest text-accent">
+            Get in touch
+          </span>
+          <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold tracking-tight text-white leading-none max-w-3xl mx-auto">
+            Let's Create Something <br />
+            <span className="text-accent text-glow">Amazing Together.</span>
           </h2>
-          <p className="text-zinc-400 font-sans max-w-md mx-auto text-sm md:text-base">
-            Tell us about your project. Fill in the form below to receive a direct quote and scheduling options from our team.
+          <p className="text-muted-gray font-sans max-w-lg mx-auto text-sm md:text-base leading-relaxed font-light">
+            Outline your scope in the details below. We review requests and respond with a tailored proposal in 24 hours.
           </p>
         </div>
 
-        {/* Success/Error floating panel */}
+        {/* Success/Error notifications */}
         <AnimatePresence>
           {status.type !== "idle" && status.type !== "loading" && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className={`mb-8 p-4 rounded-xl flex items-start space-x-3 border ${
+              className={`p-5 rounded-2xl flex items-start space-x-3.5 border ${
                 status.type === "success"
                   ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
                   : "bg-red-500/10 border-red-500/20 text-red-400"
@@ -120,13 +144,13 @@ export default function ContactForm() {
           )}
         </AnimatePresence>
 
-        {/* Contact Form Box */}
-        <div className="glass rounded-2xl p-8 md:p-12 glow-orange">
+        {/* Form Container */}
+        <div className="rounded-[32px] p-8 md:p-12 relative z-10" style={{ background: 'rgba(13,13,13,0.85)', backdropFilter: 'blur(16px)', border: '1.5px solid rgba(255,122,0,0.55)', boxShadow: '0 0 40px rgba(255,122,0,0.08), inset 0 0 40px rgba(255,122,0,0.02)' }}>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Name */}
               <div className="flex flex-col space-y-2">
-                <label htmlFor="name" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+                <label htmlFor="name" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                   Full Name
                 </label>
                 <input
@@ -137,13 +161,13 @@ export default function ContactForm() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. John Doe"
-                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                  className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
 
               {/* Email */}
               <div className="flex flex-col space-y-2">
-                <label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+                <label htmlFor="email" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                   Email Address
                 </label>
                 <input
@@ -154,7 +178,7 @@ export default function ContactForm() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="e.g. john@example.com"
-                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                  className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
             </div>
@@ -162,7 +186,7 @@ export default function ContactForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Phone */}
               <div className="flex flex-col space-y-2">
-                <label htmlFor="phone" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+                <label htmlFor="phone" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                   Phone Number
                 </label>
                 <input
@@ -173,13 +197,13 @@ export default function ContactForm() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="e.g. +1 (555) 000-0000"
-                  className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                  className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
 
               {/* Subject Dropdown */}
               <div className="flex flex-col space-y-2">
-                <label htmlFor="subject" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+                <label htmlFor="subject" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                   Project Type
                 </label>
                 <div className="relative">
@@ -188,15 +212,15 @@ export default function ContactForm() {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all appearance-none cursor-pointer"
+                    className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 focus:outline-none transition-all duration-300 appearance-none cursor-pointer" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                   >
                     {subjects.map((sub) => (
-                      <option key={sub} value={sub} className="bg-zinc-950 text-zinc-100">
+                      <option key={sub} value={sub} className="bg-[#090909] text-zinc-100">
                         {sub}
                       </option>
                     ))}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-zinc-500">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-zinc-500">
                     <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
                       <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
                     </svg>
@@ -207,25 +231,25 @@ export default function ContactForm() {
 
             {/* Description Textarea */}
             <div className="flex flex-col space-y-2">
-              <label htmlFor="description" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
+              <label htmlFor="description" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
                 Project Details
               </label>
               <textarea
                 id="description"
                 name="description"
                 required
-                rows={4}
+                rows={5}
                 value={formData.description}
                 onChange={handleChange}
-                placeholder="Outline what needs to be built/edited, timeline parameters, or feature requirements..."
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all resize-none"
+                placeholder="Outline features, desired timeline parameters, reference inspirations..."
+                className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300 resize-none" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
               />
             </div>
 
             {/* Reference Link */}
             <div className="flex flex-col space-y-2">
-              <label htmlFor="referenceLink" className="text-xs font-bold uppercase tracking-widest text-zinc-300">
-                Reference / Inspiration Link <span className="text-zinc-500">(Optional)</span>
+              <label htmlFor="referenceLink" className="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
+                Reference / Inspiration Link <span className="text-zinc-600">(Optional)</span>
               </label>
               <input
                 type="url"
@@ -233,29 +257,35 @@ export default function ContactForm() {
                 name="referenceLink"
                 value={formData.referenceLink}
                 onChange={handleChange}
-                placeholder="e.g. website link, design file, or reference video"
-                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                placeholder="e.g. design file, reference website, or video link"
+                className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
               />
             </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={status.type === "loading"}
-              className="w-full inline-flex justify-center items-center space-x-2 bg-accent hover:bg-accent-hover text-black font-bold py-4 rounded-xl shadow-lg transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed glow-orange"
-            >
-              {status.type === "loading" ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Submitting request...</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  <span>Send Quote Request</span>
-                </>
-              )}
-            </button>
+            {/* Submit Button - Large Orange CTA with glow */}
+            <div className="pt-4 relative group">
+              {/* Soft glow behind button */}
+              <div className="absolute inset-0 bg-accent rounded-full filter blur-md opacity-25 group-hover:opacity-40 transition-opacity duration-300" />
+              
+              <button
+                type="submit"
+                disabled={status.type === "loading"}
+                className="relative w-full inline-flex justify-center items-center space-x-2 bg-accent hover:bg-accent-hover text-black font-bold uppercase tracking-widest text-xs py-5 rounded-full shadow-lg transition-all duration-300 disabled:opacity-55 disabled:cursor-not-allowed hover:scale-[1.01] cursor-pointer"
+              >
+                {status.type === "loading" ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>Submitting proposal details...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Send Proposal Request</span>
+                    <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1" />
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         </div>
       </div>

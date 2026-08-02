@@ -2,8 +2,18 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Play, Image as ImageIcon } from "lucide-react";
+import { ArrowUpRight, Play, Eye } from "lucide-react";
 import initialProjects from "@/data/projects.json";
+
+// Mapping custom services list to projects for premium portfolio presentation
+const servicesMap: { [key: string]: string[] } = {
+  "1": ["Next.js", "Tailwind CSS", "Framer Motion"],
+  "2": ["After Effects", "Cinematic Cut", "Sound Design"],
+  "3": ["Photoshop", "Color Grading", "Lighting Retouch"],
+  "4": ["React", "Shopify API", "Tailwind CSS"],
+  "5": ["Premiere Pro", "DaVinci Resolve", "Sound FX"],
+  "6": ["High-End Retouching", "Studio Edit", "Lightroom"],
+};
 
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -15,32 +25,43 @@ export default function Portfolio() {
     : initialProjects.filter(p => p.category.toLowerCase() === activeFilter.toLowerCase());
 
   return (
-    <section id="projects" className="relative py-24 bg-zinc-950 border-b border-white/5">
-      {/* Glow effect */}
-      <div className="absolute top-1/3 left-1/4 -translate-x-1/2 w-72 h-72 bg-accent/5 rounded-full filter blur-[100px] pointer-events-none z-0" />
+    <section id="work" className="relative py-32 bg-white text-black overflow-hidden border-b border-zinc-100">
+      {/* Background visual flourishes */}
+      <div className="absolute top-1/3 left-1/4 -translate-x-1/2 w-80 h-80 bg-accent/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
+      <div className="absolute bottom-1/3 right-1/4 translate-x-1/2 w-96 h-96 bg-orange-100/30 rounded-full filter blur-[150px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent">Our Work</span>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            Shaping digital products & content
-          </h2>
-          <p className="text-zinc-400 font-sans max-w-md mx-auto text-sm md:text-base">
-            Browse our latest projects including custom full-stack web applications, viral video reels, and editorial photograph retouches.
-          </p>
+        {/* Top Header Section */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+          <div className="space-y-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-accent">
+              Featured Work
+            </span>
+            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-black leading-none">
+              Crafted Projects.
+            </h2>
+          </div>
+          <div>
+            <a
+              href="#contact"
+              className="group inline-flex items-center space-x-2 bg-transparent hover:bg-[#090909] text-[#090909] hover:text-white font-bold uppercase tracking-widest text-xs px-6 py-3.5 rounded-full border border-zinc-200 hover:border-black transition-all duration-300"
+            >
+              <span>View All Projects</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap gap-2 mb-12 border-b border-zinc-100 pb-6">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border transition-all duration-200 cursor-pointer ${
+              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeFilter === cat
-                  ? "bg-accent border-accent text-black font-bold shadow-lg shadow-accent/20"
-                  : "bg-white/5 border-white/10 text-zinc-400 hover:text-zinc-100 hover:border-white/20"
+                  ? "bg-[#090909] text-white shadow-md shadow-black/10"
+                  : "bg-zinc-50 border border-zinc-100 text-muted-gray hover:text-black hover:bg-zinc-100"
               }`}
             >
               {cat}
@@ -48,75 +69,90 @@ export default function Portfolio() {
           ))}
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects Responsive Grid */}
         <motion.div
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                key={project.id}
-                className="group relative bg-zinc-900/40 border border-white/5 rounded-2xl overflow-hidden glass-hover flex flex-col h-full"
-              >
-                {/* Image Container with Actions overlay */}
-                <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
-                  <img
-                    src={project.thumbnail}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+            {filteredProjects.map((project) => {
+              const servicesUsed = servicesMap[project.id] || ["Digital Art"];
+              return (
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.4 }}
+                  key={project.id}
+                  className="group relative bg-white border border-zinc-100 rounded-[24px] overflow-hidden card-hover-light shadow-sm flex flex-col h-full"
+                >
+                  {/* Image Area with Zoom & Hover Actions */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+                    <img
+                      src={project.thumbnail}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
 
-                  {/* Dark overlay & Action Trigger on Hover */}
-                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-12 h-12 rounded-full bg-accent text-black flex items-center justify-center font-semibold shadow-lg hover:scale-110 transition-transform duration-200"
-                    >
-                      {project.category === "Video" ? (
-                        <Play className="w-5 h-5 fill-black ml-0.5" />
-                      ) : project.category === "Photo" ? (
-                        <ImageIcon className="w-5 h-5" />
-                      ) : (
-                        <ExternalLink className="w-5 h-5" />
-                      )}
-                    </a>
-                  </div>
+                    {/* Mask overlay on hover */}
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-12 h-12 rounded-full bg-accent text-black flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110 hover:bg-white hover:text-black"
+                      >
+                        {project.category === "Video" ? (
+                          <Play className="w-5 h-5 fill-black ml-0.5" />
+                        ) : (
+                          <Eye className="w-5 h-5" />
+                        )}
+                      </a>
+                    </div>
 
-                  {/* Category Pill Tag */}
-                  <span className="absolute top-4 left-4 bg-zinc-950/80 backdrop-blur-md text-zinc-300 border border-white/10 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded">
-                    {project.category}
-                  </span>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 flex flex-col flex-grow justify-between">
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-display font-semibold text-white group-hover:text-accent transition-colors duration-200">
-                      {project.title}
-                    </h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {/* Bottom Link indicator */}
-                  <div className="pt-6 border-t border-white/5 mt-6 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-accent transition-colors duration-200">
-                    <span className="uppercase tracking-wider">
-                      {project.category === "Video" ? "Watch Video" : project.category === "Photo" ? "View Image" : "Visit Project"}
+                    {/* Category Label Overlay */}
+                    <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#090909] border border-zinc-100 text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-sm">
+                      {project.category}
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
                   </div>
-                </div>
-              </motion.div>
-            ))}
+
+                  {/* Text Details Area */}
+                  <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-lg font-display font-bold text-[#090909] group-hover:text-accent transition-colors duration-250 leading-snug">
+                          {project.title}
+                        </h3>
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#090909] opacity-0 group-hover:opacity-100 hover:text-accent transition-all duration-300"
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      </div>
+                      <p className="text-muted-gray text-xs leading-relaxed font-light">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {/* Services Tags */}
+                    <div className="pt-4 border-t border-zinc-50 flex flex-wrap gap-1.5">
+                      {servicesUsed.map((svc) => (
+                        <span
+                          key={svc}
+                          className="text-[9px] font-semibold text-zinc-500 bg-zinc-50 px-2 py-0.5 rounded-full border border-zinc-100"
+                        >
+                          {svc}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>

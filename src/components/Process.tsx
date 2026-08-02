@@ -1,83 +1,103 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageSquareCode, Palette, ClipboardCheck } from "lucide-react";
+import { Search, Map, Layers, Terminal, Sparkles } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: MessageSquareCode,
-    title: "1. The Brief",
+    icon: Search,
+    title: "Discover",
     description: "Align on target objectives, requirements, project assets, aesthetic direction, and milestones.",
   },
   {
     number: "02",
-    icon: Palette,
-    title: "2. Build & Edit",
-    description: "Our team develops full-stack apps or edits videos/photos directly. Speed with absolute precision.",
+    icon: Map,
+    title: "Plan",
+    description: "Scope visual architectures, wireframes, code frameworks, and edit checklists.",
   },
   {
     number: "03",
-    icon: ClipboardCheck,
-    title: "3. Deliver",
-    description: "We review, polish details, ship to staging for approval, and launch production files instantly.",
+    icon: Layers,
+    title: "Design",
+    description: "Rebuild visual guides, construct Awwwards-level design layouts, and color grade assets.",
+  },
+  {
+    number: "04",
+    icon: Terminal,
+    title: "Develop",
+    description: "Engineer premium Next.js full-stack systems and execute pixel-perfect content editing.",
+  },
+  {
+    number: "05",
+    icon: Sparkles,
+    title: "Deliver",
+    description: "Perform visual audits, test pages on mobile, optimize speed parameters, and launch.",
   },
 ];
 
 export default function Process() {
   return (
-    <section className="relative py-24 bg-zinc-950 border-b border-white/5 overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 w-80 h-80 bg-orange-600/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
+    <section id="process" className="relative py-32 bg-white text-black overflow-hidden border-b border-zinc-100">
+      {/* Subtle background glow */}
+      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <span className="text-xs font-bold uppercase tracking-wider text-accent">How We Work</span>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            A simple, streamlined process
+        <div className="text-center max-w-3xl mx-auto mb-24 space-y-4">
+          <span className="text-xs font-bold uppercase tracking-widest text-accent">
+            Workflow Logic
+          </span>
+          <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-black leading-none">
+            Our Blueprint.
           </h2>
-          <p className="text-zinc-400 font-sans max-w-md mx-auto text-sm md:text-base">
-            No endless meetings, no bureaucratic friction. Just pure action and rapid delivery.
+          <p className="text-muted-gray font-sans max-w-md mx-auto text-sm md:text-base leading-relaxed font-light">
+            No bureaucratic delays or endless cycles. Just a highly transparent, linear process towards production files.
           </p>
         </div>
 
-        {/* Process Steps */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 relative">
-          {/* Connector Line (Desktop) */}
-          <div className="hidden lg:block absolute top-[48px] left-[15%] right-[15%] h-[1px] bg-gradient-to-r from-accent/20 via-orange-500/40 to-accent/20 z-0" />
+        {/* Timeline Steps */}
+        <div className="relative">
+          {/* Horizontal connecting line for Desktop (lg and up) */}
+          <div className="hidden lg:block absolute top-8 left-[10%] right-[10%] h-[1px] border-t border-dashed border-zinc-200 z-0" />
 
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className="flex flex-col items-center lg:items-start text-center lg:text-left relative z-10 group"
-              >
-                {/* Number Badge with Icon */}
-                <div className="relative mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-zinc-900 border border-white/10 group-hover:border-accent/40 flex items-center justify-center text-zinc-300 group-hover:text-accent transition-all duration-300 shadow-xl">
-                    <Icon className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 relative z-10">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={step.number}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                  className="flex flex-col items-center text-center group cursor-default"
+                >
+                  {/* Circle Icon Badge */}
+                  <div className="relative mb-6">
+                    <div className="w-16 h-16 rounded-full bg-white border border-zinc-200 text-zinc-800 flex items-center justify-center shadow-sm relative z-10 transition-all duration-500 group-hover:scale-110 group-hover:border-accent group-hover:text-accent group-hover:shadow-md group-hover:shadow-accent/5">
+                      <Icon className="w-5 h-5 stroke-[1.5] transition-transform duration-500 group-hover:rotate-12" />
+                    </div>
+
+                    {/* Step Number circular tag overlay */}
+                    <span className="absolute -top-1 -right-1 bg-accent text-black font-display font-bold text-[9px] w-6 h-6 rounded-full flex items-center justify-center shadow-md">
+                      {step.number}
+                    </span>
                   </div>
-                  <span className="absolute -top-3.5 -right-3.5 bg-accent text-black font-display font-bold text-[10px] w-6 h-6 rounded-full flex items-center justify-center border-4 border-zinc-950">
-                    {step.number}
-                  </span>
-                </div>
 
-                {/* Content */}
-                <h3 className="text-xl font-display font-bold text-zinc-100 mb-3 group-hover:text-accent transition-colors duration-200">
-                  {step.title}
-                </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
-                  {step.description}
-                </p>
-              </motion.div>
-            );
-          })}
+                  {/* Step Title */}
+                  <h3 className="text-lg font-display font-bold text-black mb-2 transition-colors duration-300 group-hover:text-accent">
+                    {step.title}
+                  </h3>
+
+                  {/* Step Description */}
+                  <p className="text-muted-gray text-xs leading-relaxed max-w-[190px] font-light">
+                    {step.description}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
