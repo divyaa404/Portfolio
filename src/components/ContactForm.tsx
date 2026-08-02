@@ -128,11 +128,10 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className={`p-5 rounded-2xl flex items-start space-x-3.5 border ${
-                status.type === "success"
+              className={`p-5 rounded-2xl flex items-start space-x-3.5 border ${status.type === "success"
                   ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
                   : "bg-red-500/10 border-red-500/20 text-red-400"
-              }`}
+                }`}
             >
               {status.type === "success" ? (
                 <CheckCircle2 className="w-5 h-5 flex-shrink-0 mt-0.5" />
@@ -160,7 +159,7 @@ export default function ContactForm() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="e.g. John Doe"
+                  placeholder="e.g. Shreya Sharma"
                   className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
@@ -177,7 +176,7 @@ export default function ContactForm() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="e.g. john@example.com"
+                  placeholder="e.g. Shreya@example.com"
                   className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
@@ -196,7 +195,7 @@ export default function ContactForm() {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="e.g. +1 (555) 000-0000"
+                  placeholder="e.g. +91 7550000000"
                   className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none transition-all duration-300" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
                 />
               </div>
@@ -266,7 +265,7 @@ export default function ContactForm() {
             <div className="pt-4 relative group">
               {/* Soft glow behind button */}
               <div className="absolute inset-0 bg-accent rounded-full filter blur-md opacity-25 group-hover:opacity-40 transition-opacity duration-300" />
-              
+
               <button
                 type="submit"
                 disabled={status.type === "loading"}
