@@ -130,7 +130,7 @@ export default function Hero() {
                     <span className="w-1.5 h-1.5 rounded-full bg-yellow-500/80" />
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500/80" />
                   </div>
-                  <div className="text-[9px] font-mono text-zinc-500">NEXUS.STUDIO/DASHBOARD</div>
+                  <div className="text-[9px] font-mono text-zinc-500">TaskForge.STUDIO/DASHBOARD</div>
                   <div className="w-3 h-3 rounded bg-zinc-800" />
                 </div>
                 {/* Main Inside Layout */}
@@ -177,7 +177,7 @@ export default function Hero() {
                   </div>
                 </div>
               </div>
-              
+
               {/* Dark Overlay & Central Floating Play Button */}
               <div className="absolute inset-0 bg-black/35 flex items-center justify-center group cursor-pointer">
                 <motion.div

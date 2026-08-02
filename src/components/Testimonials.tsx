@@ -7,7 +7,7 @@ const testimonials = [
   {
     name: "David Vance",
     role: "VP of Engineering, Veloce Shop",
-    review: "The level of engineering and clean layout that Nexus delivered was beyond standard. Our site speed went from sluggish to instant. An absolute 10/10 creative partner.",
+    review: "The level of engineering and clean layout that TaskForge delivered was beyond standard. Our site speed went from sluggish to instant. An absolute 10/10 creative partner.",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },
@@ -21,7 +21,7 @@ const testimonials = [
   {
     name: "Liam Thorne",
     role: "Founder, Aethera Agency",
-    review: "Absolute professionals. Nexus took our visual wireframes and turned them into a gorgeous, high-performance Next.js application. Their attention to detail was exceptional.",
+    review: "Absolute professionals. TaskForge took our visual wireframes and turned them into a gorgeous, high-performance Next.js application. Their attention to detail was exceptional.",
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },

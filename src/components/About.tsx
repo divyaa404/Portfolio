@@ -47,7 +47,7 @@ export default function About() {
           </div>
 
           <p className="text-muted-gray text-sm md:text-base leading-relaxed font-light max-w-2xl">
-            At Nexus, we don't believe in standard layouts or cookie-cutter solutions. We construct custom digital interfaces, write efficient scripts, and direct cinematic media assets to establish your brand's presence at the peak of your industry. Our focus is absolute visual excellence and technical perfection.
+            At TaskForge, we don't believe in standard layouts or cookie-cutter solutions. We construct custom digital interfaces, write efficient scripts, and direct cinematic media assets to establish your brand's presence at the peak of your industry. Our focus is absolute visual excellence and technical perfection.
           </p>
 
           {/* Feature List */}

@@ -69,7 +69,7 @@ export default function Footer() {
         {/* Column 1: Brand & Tagline */}
         <div className="lg:col-span-4 space-y-6">
           <a href="#hero" className="flex items-center space-x-1.5 font-display text-2xl font-bold tracking-tight text-white">
-            <span>NEXUS</span>
+            <span>TaskForge</span>
             <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           </a>
           <p className="text-xs md:text-sm leading-relaxed max-w-sm text-zinc-400 font-light">
@@ -141,8 +141,8 @@ export default function Footer() {
           <ul className="space-y-4 text-xs font-light">
             <li className="flex items-center space-x-3 text-zinc-400">
               <Mail className="w-4 h-4 text-accent stroke-[1.5]" />
-              <a href="mailto:hello@nexusagency.com" className="hover:text-accent transition-colors duration-250">
-                hello@nexusagency.com
+              <a href="mailto:hello@TaskForgeagency.com" className="hover:text-accent transition-colors duration-250">
+                hello@TaskForgeagency.com
               </a>
             </li>
             <li className="flex items-center space-x-3 text-zinc-400">
@@ -161,7 +161,7 @@ export default function Footer() {
 
       {/* Copyright Line Divider */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-white/5 text-center text-[10px] text-zinc-600 font-mono tracking-wider uppercase">
-        <p>&copy; {currentYear} Nexus Studio. All rights reserved. Awwwards Creative Entry.</p>
+        <p>&copy; {currentYear} TaskForge Studio. All rights reserved. Awwwards Creative Entry.</p>
       </div>
     </footer>
   );

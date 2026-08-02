@@ -64,16 +64,15 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-        scrolled
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${scrolled
           ? "glass border-b border-white/5 py-4 shadow-lg shadow-black/20"
           : "bg-transparent py-6"
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Logo - Elegant monochrome logo */}
         <a href="#hero" className="flex items-center space-x-1.5 font-display text-2xl font-bold tracking-tight">
-          <span className="text-white font-extrabold">NEXUS</span>
+          <span className="text-white font-extrabold">TaskForge</span>
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
         </a>
 
@@ -86,9 +85,8 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-colors duration-300 ${
-                  isActive ? "text-white" : "text-muted-gray hover:text-white"
-                }`}
+                className={`relative px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-colors duration-300 ${isActive ? "text-white" : "text-muted-gray hover:text-white"
+                  }`}
               >
                 <span className="relative z-10">{link.name}</span>
                 {isActive && (
@@ -142,9 +140,8 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`text-sm font-bold uppercase tracking-widest transition-colors duration-200 py-2 border-b border-white/5 ${
-                    isActive ? "text-accent" : "text-zinc-400 hover:text-white"
-                  }`}
+                  className={`text-sm font-bold uppercase tracking-widest transition-colors duration-200 py-2 border-b border-white/5 ${isActive ? "text-accent" : "text-zinc-400 hover:text-white"
+                    }`}
                 >
                   {link.name}
                 </a>
