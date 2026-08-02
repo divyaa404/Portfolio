@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Nexus Agency | Next.js Websites, Reels & Photo Editing",
+  title: "TaskForge Agency | Next.js Websites, Reels & Photo Editing",
   description: "We design and build high-performance full-stack websites, edit cinematic Reels/TikTok clips, and retouch commercial photography. Fast, affordable, and done right.",
   keywords: ["Next.js web development", "video editing agency", "photo retouching", "commercial design", "landing pages", "Vercel serverless"],
 };
