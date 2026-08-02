@@ -75,7 +75,7 @@ export default function About() {
           {/* CTA Button */}
           <div className="pt-6">
             <a
-              href="#contact"
+              href="#team"
               className="group inline-flex items-center space-x-2 bg-transparent hover:bg-white/5 text-white font-bold uppercase tracking-widest text-xs px-8 py-4.5 rounded-full border border-white/15 transition-all duration-300"
             >
               <span>Meet The Builders</span>

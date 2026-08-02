@@ -19,12 +19,12 @@ export default function Home() {
       {/* Main Content */}
       <main className="flex-grow">
         <Hero />
-        <Services />
         <About />
+        <Services />
         <Portfolio />
         <Stats />
-        <Process />
         <Team />
+        <Process />
         <Testimonials />
         <ContactForm />
       </main>
