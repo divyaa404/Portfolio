@@ -43,10 +43,10 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-32 bg-white text-[#090909] overflow-hidden">
+    <section id="services" className="relative py-32 bg-[#090909] text-white overflow-hidden border-b border-white/5">
       {/* Background decoration elements */}
       <div className="absolute top-1/2 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-accent/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
-      <div className="absolute bottom-0 right-0 translate-x-1/3 w-80 h-80 bg-orange-200/20 rounded-full filter blur-[100px] pointer-events-none z-0" />
+      <div className="absolute bottom-0 right-0 translate-x-1/3 w-80 h-80 bg-orange-950/10 rounded-full filter blur-[100px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Section Header */}
@@ -55,8 +55,8 @@ export default function Services() {
             <span className="text-xs font-bold uppercase tracking-widest text-accent">
               Core Capabilities
             </span>
-            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-black leading-none">
-              Services We <span className="text-zinc-400">Perfect.</span>
+            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-white leading-none">
+              Services We <span className="text-zinc-500">Perfect.</span>
             </h2>
           </div>
           <p className="text-muted-gray max-w-md font-sans text-sm md:text-base leading-relaxed">
@@ -75,16 +75,16 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="group relative bg-white border border-zinc-100 rounded-[24px] p-8 card-hover-light shadow-sm flex flex-col justify-between"
+                className="group relative bg-[#121212]/80 border border-white/5 rounded-[24px] p-8 card-hover-dark shadow-sm flex flex-col justify-between"
               >
                 <div>
                   {/* Service Icon */}
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-50 border border-zinc-100 mb-8 text-[#090909] group-hover:bg-accent/10 group-hover:border-accent/20 group-hover:text-accent transition-all duration-500">
+                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/5 border border-white/10 mb-8 text-white group-hover:bg-accent/10 group-hover:border-accent/20 group-hover:text-accent transition-all duration-500">
                     <Icon className="w-6 h-6 stroke-[1.5] transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" />
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-display font-bold text-black mb-3">
+                  <h3 className="text-xl font-display font-bold text-white mb-3">
                     {service.title}
                   </h3>
 
@@ -95,7 +95,7 @@ export default function Services() {
                 </div>
 
                 {/* Arrow indicator */}
-                <div className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-widest text-[#090909] group-hover:text-accent transition-colors duration-300 pt-2 border-t border-zinc-50 mt-4">
+                <div className="inline-flex items-center space-x-1 text-xs font-bold uppercase tracking-widest text-white group-hover:text-accent transition-colors duration-300 pt-2 border-t border-white/5 mt-4">
                   <span>Learn more</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
@@ -114,7 +114,7 @@ export default function Services() {
           >
             <a
               href="#contact"
-              className="group inline-flex items-center space-x-2 bg-[#090909] hover:bg-accent text-white hover:text-black font-bold uppercase tracking-widest text-xs px-8 py-4.5 rounded-full transition-all duration-300 shadow-xl shadow-black/10 hover:shadow-accent/20 hover:scale-[1.02]"
+              className="group inline-flex items-center space-x-2 bg-white hover:bg-accent text-black font-bold uppercase tracking-widest text-xs px-8 py-4.5 rounded-full transition-all duration-300 shadow-xl shadow-white/5 hover:shadow-accent/20 hover:scale-[1.02]"
             >
               <span>Discuss Your Scope</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

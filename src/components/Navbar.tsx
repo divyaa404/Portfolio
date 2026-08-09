@@ -23,7 +23,7 @@ export default function Navbar() {
 
   // Intersection Observer to update active section based on scroll position
   useEffect(() => {
-    const sections = ["hero", "about", "services", "work", "team", "process", "testimonials", "contact"];
+    const sections = ["hero", "services", "work", "team", "contact"];
     const observers = sections.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;
@@ -53,12 +53,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
     { name: "Work", href: "#work" },
     { name: "Team", href: "#team" },
-    { name: "Process", href: "#process" },
-    { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
   ];
 

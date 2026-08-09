@@ -71,10 +71,10 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section id="stats" className="relative py-24 bg-white text-black overflow-hidden border-b border-zinc-100">
+    <section id="stats" className="relative py-24 bg-[#090909] text-white overflow-hidden border-b border-white/5">
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Horizontal grid with vertical dividers */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 sm:gap-y-16 gap-x-8 divide-y lg:divide-y-0 lg:divide-x divide-zinc-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-12 sm:gap-y-16 gap-x-8 divide-y lg:divide-y-0 lg:divide-x divide-white/5">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
@@ -85,17 +85,17 @@ export default function Stats() {
                 } ${idx > 0 && idx % 2 === 0 ? "sm:border-t-0" : ""} pt-8 sm:pt-0`}
               >
                 {/* Minimal Outline Icon */}
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-zinc-50 border border-zinc-100 mb-6 text-accent">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 mb-6 text-accent">
                   <Icon className="w-5 h-5 stroke-[1.5]" />
                 </div>
 
                 {/* Big Number */}
-                <span className="text-5xl md:text-6xl font-display font-extrabold text-[#090909] tracking-tight mb-2">
+                <span className="text-5xl md:text-6xl font-display font-extrabold text-white tracking-tight mb-2">
                   <CountUp end={stat.value} suffix={stat.suffix} />
                 </span>
 
                 {/* Title */}
-                <span className="text-xs font-bold uppercase tracking-widest text-[#090909] mb-1">
+                <span className="text-xs font-bold uppercase tracking-widest text-white mb-1">
                   {stat.label}
                 </span>
 

@@ -25,10 +25,10 @@ export default function Portfolio() {
     : initialProjects.filter(p => p.category.toLowerCase() === activeFilter.toLowerCase());
 
   return (
-    <section id="work" className="relative py-32 bg-white text-black overflow-hidden border-b border-zinc-100">
+    <section id="work" className="relative py-32 bg-[#090909] text-white overflow-hidden border-b border-white/5">
       {/* Background visual flourishes */}
       <div className="absolute top-1/3 left-1/4 -translate-x-1/2 w-80 h-80 bg-accent/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
-      <div className="absolute bottom-1/3 right-1/4 translate-x-1/2 w-96 h-96 bg-orange-100/30 rounded-full filter blur-[150px] pointer-events-none z-0" />
+      <div className="absolute bottom-1/3 right-1/4 translate-x-1/2 w-96 h-96 bg-orange-950/10 rounded-full filter blur-[150px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Top Header Section */}
@@ -37,14 +37,14 @@ export default function Portfolio() {
             <span className="text-xs font-bold uppercase tracking-widest text-accent">
               Featured Work
             </span>
-            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-black leading-none">
+            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-white leading-none">
               Crafted Projects.
             </h2>
           </div>
           <div>
             <a
               href="#contact"
-              className="group inline-flex items-center space-x-2 bg-transparent hover:bg-[#090909] text-[#090909] hover:text-white font-bold uppercase tracking-widest text-xs px-6 py-3.5 rounded-full border border-zinc-200 hover:border-black transition-all duration-300"
+              className="group inline-flex items-center space-x-2 bg-transparent hover:bg-white text-white hover:text-black font-bold uppercase tracking-widest text-xs px-6 py-3.5 rounded-full border border-white/10 hover:border-white transition-all duration-300"
             >
               <span>View All Projects</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -53,15 +53,16 @@ export default function Portfolio() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 mb-12 border-b border-zinc-100 pb-6">
+        <div className="flex flex-wrap gap-2 mb-12 border-b border-white/5 pb-6">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
+              suppressHydrationWarning
               className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                 activeFilter === cat
-                  ? "bg-[#090909] text-white shadow-md shadow-black/10"
-                  : "bg-zinc-50 border border-zinc-100 text-muted-gray hover:text-black hover:bg-zinc-100"
+                  ? "bg-white text-black shadow-md shadow-white/5"
+                  : "bg-white/5 border border-white/10 text-muted-gray hover:text-white hover:bg-white/10"
               }`}
             >
               {cat}
@@ -85,7 +86,7 @@ export default function Portfolio() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.4 }}
                   key={project.id}
-                  className="group relative bg-white border border-zinc-100 rounded-[24px] overflow-hidden card-hover-light shadow-sm flex flex-col h-full"
+                  className="group relative bg-[#121212]/80 border border-white/5 rounded-[24px] overflow-hidden card-hover-dark shadow-sm flex flex-col h-full"
                 >
                   {/* Image Area with Zoom & Hover Actions */}
                   <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
@@ -112,7 +113,7 @@ export default function Portfolio() {
                     </div>
 
                     {/* Category Label Overlay */}
-                    <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#090909] border border-zinc-100 text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-sm">
+                    <span className="absolute top-4 left-4 bg-black/80 backdrop-blur-md text-white border border-white/10 text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-sm">
                       {project.category}
                     </span>
                   </div>
@@ -121,14 +122,14 @@ export default function Portfolio() {
                   <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-display font-bold text-[#090909] group-hover:text-accent transition-colors duration-250 leading-snug">
+                        <h3 className="text-lg font-display font-bold text-white group-hover:text-accent transition-colors duration-250 leading-snug">
                           {project.title}
                         </h3>
                         <a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#090909] opacity-0 group-hover:opacity-100 hover:text-accent transition-all duration-300"
+                          className="text-white opacity-0 group-hover:opacity-100 hover:text-accent transition-all duration-300"
                         >
                           <ArrowUpRight className="w-4 h-4" />
                         </a>
@@ -139,11 +140,11 @@ export default function Portfolio() {
                     </div>
 
                     {/* Services Tags */}
-                    <div className="pt-4 border-t border-zinc-50 flex flex-wrap gap-1.5">
+                    <div className="pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
                       {servicesUsed.map((svc) => (
                         <span
                           key={svc}
-                          className="text-[9px] font-semibold text-zinc-500 bg-zinc-50 px-2 py-0.5 rounded-full border border-zinc-100"
+                          className="text-[9px] font-semibold text-zinc-400 bg-white/5 px-2 py-0.5 rounded-full border border-white/5"
                         >
                           {svc}
                         </span>

@@ -50,7 +50,21 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
+      // Safely parse response — avoids crash if server returns HTML error page
+      const text = await response.text();
+      let data: any = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        // Server returned non-JSON (e.g. HTML error page)
+        if (!response.ok) {
+          setStatus({
+            type: "error",
+            message: "Server error. Please try again later.",
+          });
+          return;
+        }
+      }
 
       if (response.ok) {
         setStatus({
@@ -157,6 +171,7 @@ export default function ContactForm() {
                   id="name"
                   name="name"
                   required
+                  suppressHydrationWarning
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Shreya Sharma"
@@ -174,6 +189,7 @@ export default function ContactForm() {
                   id="email"
                   name="email"
                   required
+                  suppressHydrationWarning
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="e.g. Shreya@example.com"
@@ -193,6 +209,7 @@ export default function ContactForm() {
                   id="phone"
                   name="phone"
                   required
+                  suppressHydrationWarning
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="e.g. +91 7550000000"
@@ -209,6 +226,7 @@ export default function ContactForm() {
                   <select
                     id="subject"
                     name="subject"
+                    suppressHydrationWarning
                     value={formData.subject}
                     onChange={handleChange}
                     className="w-full rounded-2xl px-5 py-4 text-sm text-zinc-100 focus:outline-none transition-all duration-300 appearance-none cursor-pointer" style={{ background: '#121212', border: '1px solid rgba(255,122,0,0.35)' }}
@@ -237,6 +255,7 @@ export default function ContactForm() {
                 id="description"
                 name="description"
                 required
+                suppressHydrationWarning
                 rows={5}
                 value={formData.description}
                 onChange={handleChange}
@@ -254,6 +273,7 @@ export default function ContactForm() {
                 type="url"
                 id="referenceLink"
                 name="referenceLink"
+                suppressHydrationWarning
                 value={formData.referenceLink}
                 onChange={handleChange}
                 placeholder="e.g. design file, reference website, or video link"
@@ -268,6 +288,7 @@ export default function ContactForm() {
 
               <button
                 type="submit"
+                suppressHydrationWarning
                 disabled={status.type === "loading"}
                 className="relative w-full inline-flex justify-center items-center space-x-2 bg-accent hover:bg-accent-hover text-black font-bold uppercase tracking-widest text-xs py-5 rounded-full shadow-lg transition-all duration-300 disabled:opacity-55 disabled:cursor-not-allowed hover:scale-[1.01] cursor-pointer"
               >

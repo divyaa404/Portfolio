@@ -56,7 +56,7 @@ const teamExtra: { [key: string]: { bio: string; socials: { icon: any; url: stri
 
 export default function Team() {
   return (
-    <section id="team" className="relative py-32 bg-white text-black overflow-hidden border-b border-zinc-100">
+    <section id="team" className="relative py-32 bg-[#090909] text-white overflow-hidden border-b border-white/5">
       {/* Background visual flourishes */}
       <div className="absolute top-1/2 right-0 translate-x-1/2 w-80 h-80 bg-accent/5 rounded-full filter blur-[120px] pointer-events-none z-0" />
 
@@ -67,7 +67,7 @@ export default function Team() {
             <span className="text-xs font-bold uppercase tracking-widest text-accent">
               Creative Minds
             </span>
-            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-black leading-none">
+            <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-tight text-white leading-none">
               Meet The Team.
             </h2>
           </div>
@@ -87,7 +87,7 @@ export default function Team() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative bg-white border border-zinc-100 rounded-[24px] overflow-hidden card-hover-light shadow-sm flex flex-col h-full hover:border-accent/40"
+                className="group relative bg-[#121212]/80 border border-white/5 rounded-[24px] overflow-hidden card-hover-dark shadow-sm flex flex-col h-full hover:border-accent/40"
               >
                 {/* Portrait Image container */}
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-zinc-950">
@@ -125,7 +125,7 @@ export default function Team() {
                 <div className="p-6 space-y-2 flex-grow flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-display font-bold text-[#090909]">
+                      <h3 className="text-lg font-display font-bold text-white">
                         {member.name}
                       </h3>
                       <span className="text-[10px] font-bold text-accent uppercase tracking-widest">
@@ -141,7 +141,7 @@ export default function Team() {
                   </div>
                   
                   {/* Subtle decorative quote */}
-                  <p className="text-[11px] text-zinc-400 italic pt-3 border-t border-zinc-50 mt-4 leading-normal">
+                  <p className="text-[11px] text-zinc-400 italic pt-3 border-t border-white/5 mt-4 leading-normal">
                     "{member.specialty}"
                   </p>
                 </div>
